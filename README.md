@@ -19,7 +19,7 @@ CLI into a wrapper would just duplicate upstream code.
 ├── debian/                      Debian control files and maintainer scripts
 ├── packaging/
 │   ├── config/relay.toml        default configuration
-│   └── systemd/iroh.relay.service
+│   └── systemd/iroh-relay.service
 └── .github/workflows/ci.yml     checks, package artifact and tagged releases
 ```
 
@@ -35,16 +35,16 @@ CLI into a wrapper would just duplicate upstream code.
 
 ```sh
 make test    # cargo fmt, clippy, cargo audit, config and maintainer-script checks
-make deb     # builds dist/iroh-relay_1.7.0-1_<arch>.deb
+make deb     # builds dist/iroh-relay_1.7.0-2_<arch>.deb
 ```
 
 Install and enable:
 
 ```sh
-sudo apt install ./dist/iroh-relay_1.7.0-1_amd64.deb
-sudo systemctl enable --now iroh.relay.service
+sudo apt install ./dist/iroh-relay_1.7.0-2_amd64.deb
+sudo systemctl enable --now iroh-relay.service
 sudoedit /etc/iroh/relay.toml
-sudo systemctl restart iroh.relay.service
+sudo systemctl restart iroh-relay.service
 ```
 
 The service is installed but not enabled or started automatically. The
@@ -54,7 +54,7 @@ section before exposing the relay to the internet.
 Package contents:
 
 - `/usr/bin/iroh-relay`
-- `/usr/lib/systemd/system/iroh.relay.service`
+- `/usr/lib/systemd/system/iroh-relay.service`
 - `/etc/iroh/relay.toml` (conffile)
 - `/usr/share/doc/iroh-relay/`
 
@@ -74,7 +74,7 @@ make deb VERSION=1.8.0 SRC_SHA256=<checksum>
 ## Notes
 
 - The package version is upstream version plus a Debian revision
-  (`1.7.0-1`). Bump `DEB_REVISION` for packaging-only changes.
+  (`1.7.0-2`). Bump `DEB_REVISION` for packaging-only changes.
 - Build on the oldest Debian release you intend to support. `dpkg-shlibdeps`
   records the libc requirement of the build host in the package metadata.
 - The CI pipeline runs `make test` and `make deb`, checks the package with

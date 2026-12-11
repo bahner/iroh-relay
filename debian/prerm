@@ -4,7 +4,7 @@ set -e
 case "$1" in
     remove|deconfigure)
         if command -v deb-systemd-invoke >/dev/null 2>&1; then
-            deb-systemd-invoke stop iroh.relay.service >/dev/null || true
+            deb-systemd-invoke stop iroh-relay.service >/dev/null || true
         fi
         ;;
 esac

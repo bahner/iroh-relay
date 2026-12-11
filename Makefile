@@ -6,7 +6,7 @@
 
 NAME         := iroh-relay
 VERSION      ?= 1.7.0
-DEB_REVISION ?= 1
+DEB_REVISION ?= 2
 DEB_VERSION  := $(VERSION)-$(DEB_REVISION)
 ARCH         ?= $(shell dpkg --print-architecture)
 
@@ -101,7 +101,7 @@ stage: build
 	rm -rf '$(PKGROOT)'
 	install -Dm0755 '$(BIN)' '$(PKGROOT)/usr/bin/$(NAME)'
 	strip --strip-unneeded '$(PKGROOT)/usr/bin/$(NAME)'
-	install -Dm0644 packaging/systemd/iroh.relay.service '$(PKGROOT)/usr/lib/systemd/system/iroh.relay.service'
+	install -Dm0644 packaging/systemd/iroh-relay.service '$(PKGROOT)/usr/lib/systemd/system/iroh-relay.service'
 	install -Dm0644 packaging/config/relay.toml '$(PKGROOT)/etc/iroh/relay.toml'
 	install -Dm0644 debian/copyright '$(DOC_DIR)/copyright'
 	install -Dm0644 '$(SRC_DIR)/LICENSE-BSD3' '$(DOC_DIR)/LICENSE-BSD3'

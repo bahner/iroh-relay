@@ -18,7 +18,7 @@ case "$1" in
 
         # Restart only if the service is already running (i.e. on upgrade).
         if [ -n "$2" ] && command -v deb-systemd-invoke >/dev/null 2>&1; then
-            deb-systemd-invoke try-restart iroh.relay.service >/dev/null || true
+            deb-systemd-invoke try-restart iroh-relay.service >/dev/null || true
         fi
         ;;
 esac
