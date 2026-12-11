@@ -1,0 +1,26 @@
+#!/bin/sh
+set -e
+
+case "$1" in
+    configure)
+        if ! getent group iroh >/dev/null; then
+            addgroup --system iroh
+        fi
+        if ! getent passwd iroh >/dev/null; then
+            adduser --system --ingroup iroh --home /var/lib/iroh \
+                --no-create-home --shell /usr/sbin/nologin iroh
+        fi
+        install -d -o iroh -g iroh -m 0750 /var/lib/iroh
+
+        if [ -d /run/systemd/system ]; then
+            systemctl --system daemon-reload >/dev/null || true
+        fi
+
+        # Restart only if the service is already running (i.e. on upgrade).
+        if [ -n "$2" ] && command -v deb-systemd-invoke >/dev/null 2>&1; then
+            deb-systemd-invoke try-restart iroh.relay.service >/dev/null || true
+        fi
+        ;;
+esac
+
+exit 0

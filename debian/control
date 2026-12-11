@@ -1,0 +1,22 @@
+Source: iroh-relay
+Section: net
+Priority: optional
+Maintainer: @MAINTAINER@
+Build-Depends: debhelper-compat (= 13)
+Standards-Version: 4.7.0
+Rules-Requires-Root: no
+
+Package: @PACKAGE@
+Architecture: @ARCH@
+Version: @VERSION@
+Maintainer: @MAINTAINER@
+Depends: @SHLIBS@, adduser, ca-certificates
+Installed-Size: @INSTALLED_SIZE@
+Section: net
+Priority: optional
+Homepage: https://github.com/n0-computer/iroh
+Description: relay server for iroh
+ iroh-relay is the relay server used by iroh endpoints when a direct
+ peer-to-peer connection cannot be established. It proxies encrypted
+ traffic over HTTP(S) and can optionally provide QUIC address discovery
+ and Prometheus metrics.
