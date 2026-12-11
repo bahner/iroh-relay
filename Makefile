@@ -105,6 +105,8 @@ stage: build
 	install -Dm0644 packaging/config/relay.toml '$(PKGROOT)/etc/iroh/relay.toml'
 	install -Dm0644 debian/copyright '$(DOC_DIR)/copyright'
 	install -Dm0644 '$(SRC_DIR)/LICENSE-BSD3' '$(DOC_DIR)/LICENSE-BSD3'
+	install -Dm0644 LICENSE-MIT '$(DOC_DIR)/LICENSE-MIT'
+	install -Dm0644 LICENSE-APACHE '$(DOC_DIR)/LICENSE-APACHE'
 	install -Dm0755 debian/postinst '$(DEBIAN_DIR)/postinst'
 	install -Dm0755 debian/prerm '$(DEBIAN_DIR)/prerm'
 	printf '%s\n' /etc/iroh/relay.toml > '$(DEBIAN_DIR)/conffiles'

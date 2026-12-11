@@ -80,3 +80,14 @@ make deb VERSION=1.8.0 SRC_SHA256=<checksum>
 - The CI pipeline runs `make test` and `make deb`, checks the package with
   `lintian`, and uploads the `.deb` as an artifact. Pushing a `v*` tag also
   attaches the package to a GitHub release.
+
+## License
+
+This project is licensed under either of
+
+- Apache License, Version 2.0 ([LICENSE-APACHE](LICENSE-APACHE))
+- MIT license ([LICENSE-MIT](LICENSE-MIT))
+
+at your option. This is the same license as upstream iroh.
+
+The packaged upstream `iroh-relay` source is Copyright 2025 N0, INC.

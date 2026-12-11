@@ -12,7 +12,7 @@ Comment: Parts of the source are derived from Tailscale, Inc. and are
 
 Files: debian/* packaging/* Makefile README.md
 Copyright: 2026 Lars Bahner
-License: MIT
+License: MIT or Apache-2.0
 
 License: MIT
  Copyright 2025 N0, INC.
